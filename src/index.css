@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Çotla Cafe Garden - Premium Garden Palette */
+    --background: 40 47% 98%;          /* #FDFBF7 cream */
+    --foreground: 16 16% 20%;          /* #3A2E2A dark brown */
+
+    --card: 40 47% 98%;
+    --card-foreground: 16 16% 20%;
+
+    --popover: 40 47% 98%;
+    --popover-foreground: 16 16% 20%;
+
+    --primary: 161 33% 27%;            /* #2F5D50 dark green */
+    --primary-foreground: 40 47% 98%;
+    --primary-glow: 161 30% 40%;
+
+    --secondary: 36 49% 80%;           /* #E6D3B3 nude */
+    --secondary-foreground: 16 16% 20%;
+
+    --accent: 38 47% 60%;              /* #C8A96A gold */
+    --accent-foreground: 16 16% 20%;
+    --accent-glow: 38 60% 70%;
+
+    --muted: 36 30% 92%;
+    --muted-foreground: 16 10% 40%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 40 47% 98%;
+
+    --border: 36 25% 86%;
+    --input: 36 25% 86%;
+    --ring: 161 33% 27%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(161 33% 15% / 0.55) 0%, hsl(161 33% 10% / 0.75) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 47% 60%), hsl(38 60% 75%));
+    --gradient-leaf: linear-gradient(135deg, hsl(161 33% 27%), hsl(161 33% 18%));
+    --gradient-cream: linear-gradient(180deg, hsl(40 47% 98%) 0%, hsl(36 40% 94%) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 60px -20px hsl(161 33% 15% / 0.25);
+    --shadow-soft: 0 10px 40px -15px hsl(16 16% 20% / 0.15);
+    --shadow-gold: 0 10px 30px -10px hsl(38 47% 60% / 0.4);
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-slow: 700ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 40 47% 98%;
+    --sidebar-foreground: 16 16% 20%;
+    --sidebar-primary: 161 33% 27%;
+    --sidebar-primary-foreground: 40 47% 98%;
+    --sidebar-accent: 36 30% 92%;
+    --sidebar-accent-foreground: 16 16% 20%;
+    --sidebar-border: 36 25% 86%;
+    --sidebar-ring: 161 33% 27%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer base {
+  html, body {
+    @apply overflow-x-hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-elegant {
+    @apply container mx-auto px-5 sm:px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply inline-block text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-accent font-medium;
+  }
+
+  .divider-leaf::before,
+  .divider-leaf::after {
+    content: '';
+    @apply inline-block h-px w-12 bg-accent/40 align-middle mx-4;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 900ms var(--transition-smooth), transform 900ms var(--transition-smooth);
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
